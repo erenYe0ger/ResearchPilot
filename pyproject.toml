@@ -10,4 +10,6 @@ dependencies = [
     "pymongo",
     "langgraph",
     "langchain-google-genai",
+    "tavily-python",
+    "arxiv",
 ]

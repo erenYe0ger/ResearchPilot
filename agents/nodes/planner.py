@@ -3,7 +3,7 @@ import logging
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 
-from agents.llm import get_llm
+from agents.tools.llm import get_llm
 from agents.state import AgentState
 from models import ReportStatus
 
