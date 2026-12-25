@@ -1,6 +1,9 @@
-from typing import Optional, TypedDict
+from typing import Annotated, Optional, TypedDict
 
-from models import Citation, Conflict, Source
+from langchain_core.messages import AnyMessage
+from langgraph.graph.message import add_messages
+
+from models import Citation, Conflict, ReportStatus, Source
 
 
 class AgentState(TypedDict):
@@ -8,6 +11,10 @@ class AgentState(TypedDict):
     report_id: str
     query: str
     max_sources: int
+    status: ReportStatus
+
+    # Conversation / execution log (auto-appends messages via add_messages)
+    history: Annotated[list[AnyMessage], add_messages]
 
     # Planner
     sub_queries: list[str]  # Sub-questions or search queries
