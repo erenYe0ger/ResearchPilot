@@ -32,6 +32,29 @@ class Conflict(BaseModel):
     sources: list[str] = Field(default_factory=list, description="URLs or titles of conflicting sources")
 
 
+class WriterOutput(BaseModel):
+    draft: str = Field(..., description="Full research report in Markdown with inline citations and a References section.")
+    citations: list[Citation] = Field(
+        default_factory=list,
+        description="Structured list of citations actually used in the draft.",
+    )
+
+
+class CriticOutput(BaseModel):
+    is_approved: bool = Field(
+        ...,
+        description="True if the draft is accurate, well-supported by sources, and ready to publish.",
+    )
+    critique: str = Field(
+        ...,
+        description="Specific, actionable feedback for improving the draft, or a brief approval note.",
+    )
+    conflicts: list[Conflict] = Field(
+        default_factory=list,
+        description="Any factual contradictions or disagreements found between sources.",
+    )
+
+
 class ResearchRequest(BaseModel):
     query: str = Field(..., min_length=3, max_length=500, description="Research topic or question")
     max_sources: int = Field(default=5, ge=1, le=20, description="Maximum number of sources to gather")
