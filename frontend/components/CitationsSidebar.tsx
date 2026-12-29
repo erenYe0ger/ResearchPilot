@@ -46,22 +46,23 @@ export default function CitationsSidebar({
         aria-hidden={!isOpen}
       >
         {/* Top bar */}
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-          <div className="flex items-center gap-2.5">
-            <Quote className="h-4 w-4 text-blue-400" />
-            <h2 className="text-sm font-semibold text-white">
+        <div className="flex items-center justify-between gap-2 px-4 py-3.5 sm:px-5 sm:py-4">
+          <div className="flex min-w-0 items-center gap-2">
+            <Quote className="h-4 w-4 shrink-0 text-blue-400" />
+            <h2 className="truncate text-sm font-semibold text-white">
               Citations ({citations.length})
             </h2>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               onClick={onDownload}
               disabled={citations.length === 0}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3"
             >
-              <Download className="h-3.5 w-3.5" />
-              download citations.md
+              <Download className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden xs:inline sm:inline">download citations.md</span>
+              <span className="sm:hidden">.md</span>
             </button>
 
             <button

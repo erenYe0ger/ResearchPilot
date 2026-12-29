@@ -58,13 +58,30 @@ class CriticOutput(BaseModel):
 class ResearchRequest(BaseModel):
     query: str = Field(..., min_length=3, max_length=500, description="Research topic or question")
     max_sources: int = Field(default=5, ge=1, le=20, description="Maximum number of sources to gather")
+    chat_id: Optional[str] = Field(default=None, description="Existing chat ID to continue, or omit to start a new chat")
+
+
+class ChatTurn(BaseModel):
+    turn_id: str
+    query: str
+    status: ReportStatus = ReportStatus.PENDING
+    report_content: Optional[str] = None
+    citations: list[Citation] = Field(default_factory=list)
+    error: Optional[str] = None
 
 
 class ResearchResponse(BaseModel):
-    report_id: str = Field(..., description="Unique identifier for the research report")
-    status: ReportStatus = Field(default=ReportStatus.PENDING, description="Current state of the report")
+    report_id: str = Field(..., description="Unique identifier for this research turn")
+    chat_id: str = Field(..., description="Chat thread identifier")
+    status: ReportStatus = Field(default=ReportStatus.PENDING, description="Current state of the turn")
     report_content: Optional[str] = Field(default=None, description="Final generated report content")
     citations: list[Citation] = Field(default_factory=list, description="Citations used in the report")
+
+
+class ChatResponse(BaseModel):
+    chat_id: str
+    title: str
+    turns: list[ChatTurn] = Field(default_factory=list)
 
 
 class ReportSummary(BaseModel):
