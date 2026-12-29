@@ -65,3 +65,17 @@ class ResearchResponse(BaseModel):
     status: ReportStatus = Field(default=ReportStatus.PENDING, description="Current state of the report")
     report_content: Optional[str] = Field(default=None, description="Final generated report content")
     citations: list[Citation] = Field(default_factory=list, description="Citations used in the report")
+
+
+class ReportSummary(BaseModel):
+    report_id: str
+    query: str
+    status: ReportStatus
+    created_at: datetime
+
+
+class UserInfo(BaseModel):
+    user_id: str
+    email: str
+    name: str
+    picture: Optional[str] = None

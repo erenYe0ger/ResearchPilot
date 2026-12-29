@@ -1,4 +1,5 @@
 import asyncio
+from datetime import datetime, timezone
 import json
 import logging
 from typing import AsyncIterator, Optional
@@ -21,22 +22,44 @@ def _publish_event(report_id: str, payload: Optional[dict]) -> None:
         queue.put_nowait(payload)
 
 
-async def create_report(report_id: str, query: str, max_sources: int) -> None:
+async def create_report(report_id: str, owner_id: str, query: str, max_sources: int) -> None:
     collection = get_db()[COLLECTION_NAME]
     await collection.insert_one(
         {
             "report_id": report_id,
+            "owner_id": owner_id,
             "query": query,
             "max_sources": max_sources,
             "status": ReportStatus.PENDING.value,
             "report_content": None,
+            "citations": [],
+            "created_at": datetime.now(timezone.utc),
         }
     )
 
 
-async def get_report(report_id: str) -> Optional[dict]:
+async def get_report(report_id: str, owner_id: str) -> Optional[dict]:
     collection = get_db()[COLLECTION_NAME]
-    return await collection.find_one({"report_id": report_id})
+    return await collection.find_one({"report_id": report_id, "owner_id": owner_id})
+
+
+async def list_reports(owner_id: str, limit: int = 30) -> list[dict]:
+    collection = get_db()[COLLECTION_NAME]
+    cursor = (
+        collection.find(
+            {"owner_id": owner_id},
+            {"_id": 0, "report_id": 1, "query": 1, "status": 1, "created_at": 1},
+        )
+        .sort("created_at", -1)
+        .limit(limit)
+    )
+    return await cursor.to_list(length=limit)
+
+
+async def delete_report(report_id: str, owner_id: str) -> bool:
+    collection = get_db()[COLLECTION_NAME]
+    result = await collection.delete_one({"report_id": report_id, "owner_id": owner_id})
+    return result.deleted_count > 0
 
 
 async def run_research_pipeline(report_id: str, query: str, max_sources: int) -> None:
