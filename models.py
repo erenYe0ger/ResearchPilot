@@ -64,3 +64,4 @@ class ResearchResponse(BaseModel):
     report_id: str = Field(..., description="Unique identifier for the research report")
     status: ReportStatus = Field(default=ReportStatus.PENDING, description="Current state of the report")
     report_content: Optional[str] = Field(default=None, description="Final generated report content")
+    citations: list[Citation] = Field(default_factory=list, description="Citations used in the report")
